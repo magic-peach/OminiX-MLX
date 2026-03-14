@@ -392,15 +392,15 @@ impl ZImageTransformerQuantized {
         x: &Array,
         t: &Array,
         cap_feats: &Array,
-        x_pos: &Array,
-        cap_pos: &Array,
+        _x_pos: &Array,
+        _cap_pos: &Array,
         cos: &Array,
         sin: &Array,
         x_mask: Option<&Array>,
         cap_mask: Option<&Array>,
     ) -> Result<Array, Exception> {
         let x_seq = x.dim(1);
-        let cap_seq = cap_feats.dim(1);
+        let _cap_seq = cap_feats.dim(1);
 
         // Timestep embedding
         let t_scaled = ops::multiply(t, &array!(self.config.t_scale))?;
