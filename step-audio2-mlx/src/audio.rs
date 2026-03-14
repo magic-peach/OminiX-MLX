@@ -364,7 +364,7 @@ fn mel_filterbank(n_fft: i32, n_mels: i32, sample_rate: i32, fmin: f32, fmax: f3
 fn stft_power_spectrum_gpu(samples: &[f32], n_fft: i32, hop_length: i32) -> std::result::Result<Array, Exception> {
     let n_fft_usize = n_fft as usize;
     let hop_length_usize = hop_length as usize;
-    let n_freqs = n_fft / 2 + 1;
+    let _n_freqs = n_fft / 2 + 1;
 
     // Calculate number of frames (matching Python behavior: no center padding, drop last frame)
     let n_frames = if samples.len() >= n_fft_usize {

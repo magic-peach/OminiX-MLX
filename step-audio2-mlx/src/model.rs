@@ -26,7 +26,7 @@ use crate::adaptor::StepAudio2Adaptor;
 use crate::audio::{load_audio_mel, load_wav, samples_to_mel, resample, MAX_AUDIO_DURATION_SECS};
 use crate::config::{tokens, AudioConfig, StepAudio2Config};
 use crate::encoder::StepAudio2Encoder;
-use crate::error::{Error, Result};
+use crate::error::Result;
 use crate::llm::{apply_repetition_penalty, load_llm_weights, sample, StepAudio2LLM};
 use crate::think::{ThinkConfig, ThinkModeHandler, ThinkOutput};
 

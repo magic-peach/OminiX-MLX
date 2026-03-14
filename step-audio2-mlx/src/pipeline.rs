@@ -460,7 +460,7 @@ impl StepAudio2Pipeline {
     ) -> Result<Self> {
         let model = StepAudio2::load(&model_dir)?;
 
-        let mut pipeline = Self::new(model, config);
+        let pipeline = Self::new(model, config);
 
         // Load TTS decoder if enabled
         #[cfg(feature = "tts")]
