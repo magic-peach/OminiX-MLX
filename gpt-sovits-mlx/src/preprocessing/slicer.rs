@@ -340,7 +340,7 @@ impl AudioSlicer {
             .unwrap_or("audio");
 
         let mut chunks = Vec::new();
-        for (i, (mut chunk_samples, start_ms, end_ms)) in raw_chunks.into_iter().enumerate() {
+        for (_i, (mut chunk_samples, start_ms, end_ms)) in raw_chunks.into_iter().enumerate() {
             // Normalize
             self.normalize(&mut chunk_samples);
 

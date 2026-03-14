@@ -33,7 +33,7 @@ pub fn stft_rfft(
     hop_length: i32,
     win_length: i32,
 ) -> Result<Array, Exception> {
-    let num_samples = audio.dim(0) as i32;
+    let _num_samples = audio.dim(0) as i32;
 
     // Center padding (like librosa center=True)
     let pad_length = n_fft / 2;
@@ -44,7 +44,7 @@ pub fn stft_rfft(
 
     // Number of frames
     let n_frames = (padded_len - n_fft) / hop_length + 1;
-    let n_freqs = n_fft / 2 + 1;
+    let _n_freqs = n_fft / 2 + 1;
 
     // Create window
     let window = hann_window_mlx(win_length);

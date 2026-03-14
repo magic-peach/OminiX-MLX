@@ -129,7 +129,7 @@ pub fn stft_mlx(
     let is_batched = shape.len() == 2;
 
     // Flatten to 1D for processing
-    let audio_1d = if is_batched {
+    let _audio_1d = if is_batched {
         audio.reshape(&[-1])?
     } else {
         audio.clone()
@@ -164,7 +164,7 @@ pub fn stft_mlx(
     let n_freqs = n_fft / 2 + 1;
 
     // Create window
-    let window = hann_window(win_length);
+    let _window = hann_window(win_length);
 
     // Compute magnitude spectrum using DFT matrix approach
     // This is less efficient than FFT but works in MLX without rfft

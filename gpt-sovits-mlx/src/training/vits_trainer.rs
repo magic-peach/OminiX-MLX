@@ -17,7 +17,7 @@ use mlx_rs::{
     array,
     builder::Builder,
     error::Exception,
-    module::{Module, ModuleParameters},
+    module::ModuleParameters,
     nn,
     ops::indexing::IndexOp,
     optimizers::{AdamW, AdamWBuilder, Optimizer, clip_grad_norm},
@@ -62,7 +62,7 @@ fn has_invalid_gradients_cow(gradients: &std::collections::HashMap<std::rc::Rc<s
 use crate::{
     error::Error,
     models::{
-        discriminator::{MultiPeriodDiscriminator, MPDConfig, losses as disc_losses},
+        discriminator::{MultiPeriodDiscriminator, MPDConfig},
         vits::{SynthesizerTrn, VITSConfig, load_vits_model},
     },
     audio::{MelConfig, mel_spectrogram_mlx, spec_to_mel, slice_mel_segments},
@@ -397,7 +397,7 @@ impl VITSTrainer {
     /// - flow: flow transformations
     /// - quantizer: VQ codebook (pretrained)
     pub fn freeze_non_decoder_layers(&mut self) {
-        use mlx_rs::module::Module;
+        
 
         // Freeze the entire generator first (recursive = true)
         self.generator.freeze_parameters(true);

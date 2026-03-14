@@ -2322,7 +2322,7 @@ pub fn load_vits_weights(
     };
 
     // Helper to load weight-normalized ConvTranspose1d
-    let load_weight_norm_convt = |prefix: &str| -> Option<Result<Array, Exception>> {
+    let _load_weight_norm_convt = |prefix: &str| -> Option<Result<Array, Exception>> {
         let g = weights.get(&format!("{}.weight_g", prefix))?;
         let v = weights.get(&format!("{}.weight_v", prefix))?;
         Some(weight_norm_convt(g, v).and_then(|w| transpose_convt(w)))
